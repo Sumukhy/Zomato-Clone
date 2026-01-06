@@ -142,6 +142,7 @@ class _LoginPageState extends State<LoginPage> {
                                       SizedBox(width: 5),
                                       const Expanded(
                                         child: TextField(
+                                          keyboardType: TextInputType.phone,
                                           decoration: InputDecoration(
                                             contentPadding: EdgeInsets.all(5),
                                             border: InputBorder.none,
