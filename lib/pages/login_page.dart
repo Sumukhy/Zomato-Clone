@@ -222,47 +222,71 @@ class _LoginPageState extends State<LoginPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 // Google
-                                Container(
-                                  height: 50,
-                                  width: 50,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(40),
+                                Column(
+                                  children: [
+                                    Container(
+                                      height: 50,
+                                      width: 50,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.all(
+                                          Radius.circular(40),
+                                        ),
+                                        border: Border.all(
+                                          width: 1,
+                                          color: Colors.grey.shade300,
+                                          style: BorderStyle.solid,
+                                        ),
+                                      ),
+                                      child: Center(
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Image.asset(
+                                              'assets/images/google_logo.png'),
+                                        ),
+                                      ),
                                     ),
-                                    border: Border.all(
-                                      width: 1,
-                                      color: Colors.grey.shade300,
-                                      style: BorderStyle.solid,
+                                    SizedBox(height: 5),
+                                    Text(
+                                      "Google",
+                                      style: TextStyle(
+                                          color: Colors.grey.shade700,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w500),
                                     ),
-                                  ),
-                                  child: Center(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Image.asset(
-                                          'assets/images/google_logo.png'),
-                                    ),
-                                  ),
+                                  ],
                                 ),
                                 SizedBox(
                                   width: 30,
                                 ),
                                 // other
-                                Container(
-                                  height: 50,
-                                  width: 50,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(40),
+                                Column(
+                                  children: [
+                                    Container(
+                                      height: 50,
+                                      width: 50,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.all(
+                                          Radius.circular(40),
+                                        ),
+                                        border: Border.all(
+                                          width: 1,
+                                          color: Colors.grey.shade300,
+                                          style: BorderStyle.solid,
+                                        ),
+                                      ),
+                                      child: Center(
+                                        child: Icon(Icons.more_horiz),
+                                      ),
                                     ),
-                                    border: Border.all(
-                                      width: 1,
-                                      color: Colors.grey.shade300,
-                                      style: BorderStyle.solid,
+                                    SizedBox(height: 5),
+                                    Text(
+                                      "More",
+                                      style: TextStyle(
+                                          color: Colors.grey.shade700,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w500),
                                     ),
-                                  ),
-                                  child: Center(
-                                    child: Icon(Icons.more_horiz),
-                                  ),
+                                  ],
                                 ),
                               ],
                             ),
