@@ -17,6 +17,25 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final TextEditingController _controller = TextEditingController();
+  bool _isButtonDisabled = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(() {
+      setState(() {
+        _isButtonDisabled = _controller.text.length != 10;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   CountryCode currCountrySelection = countryCodes[0];
   @override
   Widget build(BuildContext context) {
@@ -140,9 +159,11 @@ class _LoginPageState extends State<LoginPage> {
                                             fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(width: 5),
-                                      const Expanded(
+                                      Expanded(
                                         child: TextField(
-                                          decoration: InputDecoration(
+                                          controller: _controller,
+                                          keyboardType: TextInputType.phone,
+                                          decoration: const InputDecoration(
                                             contentPadding: EdgeInsets.all(5),
                                             border: InputBorder.none,
                                             hintText: "Enter Phone Number",
@@ -166,17 +187,19 @@ class _LoginPageState extends State<LoginPage> {
                     height: 45,
                     width: double.infinity,
                     child: TextButton(
-                      onPressed: () {
-                        // LaunchingPage
-                        Get.to(() => LaunchingPage());
-                      },
+                      onPressed: _isButtonDisabled
+                          ? null
+                          : () {
+                              // LaunchingPage
+                              Get.to(() => LaunchingPage());
+                            },
                       child: Text(
                         "Continue",
                         style: TextStyle(color: Colors.white, fontSize: 18),
                       ),
                       style: ButtonStyle(
-                        backgroundColor:
-                            MaterialStateProperty.all(kSecondaryColor),
+                        backgroundColor: MaterialStateProperty.all(
+                            _isButtonDisabled ? Colors.grey : kSecondaryColor),
                       ),
                     ),
                   ),
