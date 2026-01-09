@@ -1,0 +1,3 @@
+## 2024-07-26 - Client-Side Validation for Smoother UX
+**Learning:** Disabling a submit button until the input is valid provides clear, immediate feedback to the user and prevents errors. Combining this with the correct keyboard type (`TextInputType.phone`) significantly improves the user experience.
+**Action:** In the future, I will look for opportunities to add simple client-side validation to forms to guide users and improve usability.
