@@ -140,9 +140,13 @@ class _LoginPageState extends State<LoginPage> {
                                             fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(width: 5),
-                                      const Expanded(
+                                      Expanded(
                                         child: TextField(
+                                          keyboardType: TextInputType.phone,
+                                          autofocus: true,
+                                          maxLength: 10,
                                           decoration: InputDecoration(
+                                            counterText: "",
                                             contentPadding: EdgeInsets.all(5),
                                             border: InputBorder.none,
                                             hintText: "Enter Phone Number",
