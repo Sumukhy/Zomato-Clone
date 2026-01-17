@@ -18,6 +18,7 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   CountryCode currCountrySelection = countryCodes[0];
+  bool _isLoading = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -166,14 +167,29 @@ class _LoginPageState extends State<LoginPage> {
                     height: 45,
                     width: double.infinity,
                     child: TextButton(
-                      onPressed: () {
-                        // LaunchingPage
-                        Get.to(() => LaunchingPage());
-                      },
-                      child: Text(
-                        "Continue",
-                        style: TextStyle(color: Colors.white, fontSize: 18),
-                      ),
+                      onPressed: _isLoading
+                          ? null
+                          : () {
+                              setState(() {
+                                _isLoading = true;
+                              });
+                              Future.delayed(const Duration(seconds: 2), () {
+                                Get.to(() => LaunchingPage());
+                                setState(() {
+                                  _isLoading = false;
+                                });
+                              });
+                            },
+                      child: _isLoading
+                          ? const CircularProgressIndicator(
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(Colors.white),
+                            )
+                          : const Text(
+                              "Continue",
+                              style:
+                                  TextStyle(color: Colors.white, fontSize: 18),
+                            ),
                       style: ButtonStyle(
                         backgroundColor:
                             MaterialStateProperty.all(kSecondaryColor),
