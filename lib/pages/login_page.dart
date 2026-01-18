@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
@@ -140,9 +141,14 @@ class _LoginPageState extends State<LoginPage> {
                                             fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(width: 5),
-                                      const Expanded(
+                                      Expanded(
                                         child: TextField(
-                                          decoration: InputDecoration(
+                                          keyboardType: TextInputType.phone,
+                                          inputFormatters: [
+                                            FilteringTextInputFormatter
+                                                .digitsOnly,
+                                          ],
+                                          decoration: const InputDecoration(
                                             contentPadding: EdgeInsets.all(5),
                                             border: InputBorder.none,
                                             hintText: "Enter Phone Number",
