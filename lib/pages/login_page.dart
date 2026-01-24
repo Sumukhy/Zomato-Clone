@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
@@ -31,9 +32,10 @@ class _LoginPageState extends State<LoginPage> {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  LoginTitleWidget(text: "India's #1 Food Delivery"),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    LoginTitleWidget(text: "India's #1 Food Delivery"),
                   SizedBox(height: 5),
                   LoginTitleWidget(text: "and dining App"),
                   SizedBox(height: 30),
@@ -101,6 +103,9 @@ class _LoginPageState extends State<LoginPage> {
                                       currCountrySelection.logoUrl,
                                       height: 30,
                                       width: 30,
+                                      errorBuilder: (context, error, stackTrace) {
+                                        return Icon(Icons.error);
+                                      },
                                     ),
                                     Icon(
                                       Icons.arrow_drop_down_sharp,
@@ -140,8 +145,12 @@ class _LoginPageState extends State<LoginPage> {
                                             fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(width: 5),
-                                      const Expanded(
+                                      Expanded(
                                         child: TextField(
+                                          keyboardType: TextInputType.phone,
+                                          inputFormatters: [
+                                            FilteringTextInputFormatter.digitsOnly
+                                          ],
                                           decoration: InputDecoration(
                                             contentPadding: EdgeInsets.all(5),
                                             border: InputBorder.none,
@@ -324,6 +333,7 @@ class _LoginPageState extends State<LoginPage> {
                         )
                       : SizedBox(),
                 ],
+                ),
               ),
             ),
           ),
