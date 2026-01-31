@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
@@ -18,6 +19,20 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   CountryCode currCountrySelection = countryCodes[0];
+  late TextEditingController _phoneController;
+
+  @override
+  void initState() {
+    super.initState();
+    _phoneController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -101,6 +116,9 @@ class _LoginPageState extends State<LoginPage> {
                                       currCountrySelection.logoUrl,
                                       height: 30,
                                       width: 30,
+                                      errorBuilder:
+                                          (context, error, stackTrace) =>
+                                              const Icon(Icons.flag),
                                     ),
                                     Icon(
                                       Icons.arrow_drop_down_sharp,
@@ -140,8 +158,14 @@ class _LoginPageState extends State<LoginPage> {
                                             fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(width: 5),
-                                      const Expanded(
+                                      Expanded(
                                         child: TextField(
+                                          controller: _phoneController,
+                                          keyboardType: TextInputType.phone,
+                                          inputFormatters: [
+                                            FilteringTextInputFormatter
+                                                .digitsOnly
+                                          ],
                                           decoration: InputDecoration(
                                             contentPadding: EdgeInsets.all(5),
                                             border: InputBorder.none,
