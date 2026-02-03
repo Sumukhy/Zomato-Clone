@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:zomato_clone/constants.dart';
 
@@ -18,6 +17,14 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   CountryCode currCountrySelection = countryCodes[0];
+  final TextEditingController _phoneController = TextEditingController();
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -70,43 +77,50 @@ class _LoginPageState extends State<LoginPage> {
                   Row(
                     children: [
                       // country selection
-                      InkWell(
-                        onTap: () async {
-                          CountryCode? cc =
-                              await Get.to(() => PhoneLocationPicker());
-                          if (cc != null) {
-                            setState(() {
-                              currCountrySelection = cc;
-                            });
-                          }
-                        },
-                        child: SizedBox(
-                          width: 80,
-                          height: 50,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              // color: Colors.grey.shade200,
-                              border: Border.all(
-                                  color: Colors.grey.shade300, width: 1),
-                            ),
-                            child: Center(
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  children: [
-                                    Image.network(
-                                      currCountrySelection.logoUrl,
-                                      height: 30,
-                                      width: 30,
-                                    ),
-                                    Icon(
-                                      Icons.arrow_drop_down_sharp,
-                                      color: Colors.grey,
-                                    )
-                                  ],
+                      Semantics(
+                        label: 'Select country',
+                        child: InkWell(
+                          onTap: () async {
+                            CountryCode? cc =
+                                await Get.to(() => PhoneLocationPicker());
+                            if (cc != null) {
+                              setState(() {
+                                currCountrySelection = cc;
+                              });
+                            }
+                          },
+                          child: SizedBox(
+                            width: 80,
+                            height: 50,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                // color: Colors.grey.shade200,
+                                border: Border.all(
+                                    color: Colors.grey.shade300, width: 1),
+                              ),
+                              child: Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceAround,
+                                    children: [
+                                      Image.network(
+                                        currCountrySelection.logoUrl,
+                                        height: 30,
+                                        width: 30,
+                                        errorBuilder:
+                                            (context, error, stackTrace) =>
+                                                const Icon(Icons.public,
+                                                    color: Colors.grey),
+                                      ),
+                                      Icon(
+                                        Icons.arrow_drop_down_sharp,
+                                        color: Colors.grey,
+                                      )
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -140,16 +154,25 @@ class _LoginPageState extends State<LoginPage> {
                                             fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(width: 5),
-                                      const Expanded(
-                                        child: TextField(
-                                          decoration: InputDecoration(
-                                            contentPadding: EdgeInsets.all(5),
-                                            border: InputBorder.none,
-                                            hintText: "Enter Phone Number",
-                                            hintStyle: TextStyle(
-                                                color: Colors.grey,
-                                                fontWeight: FontWeight.w500,
-                                                fontSize: 13),
+                                      Expanded(
+                                        child: Semantics(
+                                          label: 'Phone number input',
+                                          child: TextField(
+                                            controller: _phoneController,
+                                            keyboardType: TextInputType.phone,
+                                            inputFormatters: [
+                                              FilteringTextInputFormatter
+                                                  .digitsOnly
+                                            ],
+                                            decoration: const InputDecoration(
+                                              contentPadding: EdgeInsets.all(5),
+                                              border: InputBorder.none,
+                                              hintText: "Enter Phone Number",
+                                              hintStyle: TextStyle(
+                                                  color: Colors.grey,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 13),
+                                            ),
                                           ),
                                         ),
                                       ),
