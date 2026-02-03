@@ -1,0 +1,3 @@
+## 2026-02-03 - Reliable Image Loading and Form Accessibility
+**Learning:** In a Flutter app relying on external image APIs (like country flags), `Image.network` can fail silently, leaving an ugly blank space or broken icon. Always providing an `errorBuilder` with a generic fallback icon significantly improves the perceived reliability of the UI. Additionally, wrapping interactive elements in `Semantics` is crucial for screen readers, especially when the child widget is a complex Row or a simple InkWell.
+**Action:** Use `errorBuilder` for all network images and apply `Semantics` to all non-button interactive elements like `InkWell` containers.
