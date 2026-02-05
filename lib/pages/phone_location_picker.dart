@@ -57,7 +57,11 @@ class PhoneLocationPicker extends StatelessWidget {
                           Container(
                             width: 30,
                             height: 30,
-                            child: Image.network(countryCodes[index].logoUrl),
+                            child: Image.network(
+                              countryCodes[index].logoUrl,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  const Icon(Icons.flag, size: 30),
+                            ),
                           ),
                           SizedBox(width: 10),
                           //name
