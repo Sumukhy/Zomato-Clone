@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
@@ -80,33 +81,45 @@ class _LoginPageState extends State<LoginPage> {
                             });
                           }
                         },
-                        child: SizedBox(
-                          width: 80,
-                          height: 50,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              // color: Colors.grey.shade200,
-                              border: Border.all(
-                                  color: Colors.grey.shade300, width: 1),
-                            ),
-                            child: Center(
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  children: [
-                                    Image.network(
-                                      currCountrySelection.logoUrl,
-                                      height: 30,
-                                      width: 30,
-                                    ),
-                                    Icon(
-                                      Icons.arrow_drop_down_sharp,
-                                      color: Colors.grey,
-                                    )
-                                  ],
+                        child: Semantics(
+                          label: "Select country",
+                          button: true,
+                          child: SizedBox(
+                            width: 80,
+                            height: 50,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                // color: Colors.grey.shade200,
+                                border: Border.all(
+                                    color: Colors.grey.shade300, width: 1),
+                              ),
+                              child: Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceAround,
+                                    children: [
+                                      Image.network(
+                                        currCountrySelection.logoUrl,
+                                        height: 30,
+                                        width: 30,
+                                        errorBuilder:
+                                            (context, error, stackTrace) {
+                                          return const Icon(
+                                            Icons.flag,
+                                            color: Colors.grey,
+                                            size: 30,
+                                          );
+                                        },
+                                      ),
+                                      Icon(
+                                        Icons.arrow_drop_down_sharp,
+                                        color: Colors.grey,
+                                      )
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -140,8 +153,13 @@ class _LoginPageState extends State<LoginPage> {
                                             fontWeight: FontWeight.w500),
                                       ),
                                       SizedBox(width: 5),
-                                      const Expanded(
+                                      Expanded(
                                         child: TextField(
+                                          keyboardType: TextInputType.phone,
+                                          inputFormatters: [
+                                            FilteringTextInputFormatter
+                                                .digitsOnly
+                                          ],
                                           decoration: InputDecoration(
                                             contentPadding: EdgeInsets.all(5),
                                             border: InputBorder.none,
